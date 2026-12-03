@@ -27,4 +27,10 @@ def sigma(dist, N, expression, rng_seed=None, **kwargs):
     
     else:
         raise ValueError("Unsupported distribution type.")
+    Y_mean = np.mean(Y)
+    Y_std = np.std(Y)
+    print(f"Mean of Y: {Y_mean}, Standard Deviation of Y: {Y_std}")#defininging the mean and std, and printing.
+    #lastly i think it should return the mean and std, and Y array, samples array, so that we can use all of em if needed in other functions
+    return Y_mean, Y_std, Y, samples
             
+
