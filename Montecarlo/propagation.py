@@ -5,6 +5,8 @@ def sigma(dist, N, formula(**kwargs), **kwargs):
     rng = np.random.default_rng(42)
     f(kwargs) = formula(kwargs)
     if dist == 'poisson':
+        lams = np.asarray(kwargs['lam'])
+        samples = rng.poisson(lam=lams[:, None], size=(N, len(lams)))#most effective i think?
         for lam in kwargs['lam']:
             samples[lam] = rng.poisson(lam=lam, size=N)
         samples = np.array([samples[kwargs[]] for kwargs in samples.keys()])
