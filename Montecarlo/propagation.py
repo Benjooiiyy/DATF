@@ -8,6 +8,7 @@ def sigma(dist, N, formula(**kwargs), **kwargs):
         for lam in kwargs['lam']:
             samples[lam] = rng.poisson(lam=lam, size=N)
         samples = np.array([samples[kwargs[]] for kwargs in samples.keys()])
+        sample = np.array([rng.poisson(lam=lam, size=N) for lam in kwargs['lam']])#possibly more efficient way
         Y=[]
         for i in samples[list(samples.keys())[0]]:
             Y.append(f(samples[i]))
@@ -28,15 +29,4 @@ def sigma(dist, N, formula(**kwargs), **kwargs):
             Y.append(f(samples[i]))
      else:
             raise ValueError("Unsupported distribution type.")
-            for var in variables:
-                var_samples = rng_model()
-#ive built the rangom_model function to generate samples based on the specified distribution type and parameters
-#next will be to get the formula function to work 
-    Y = []
-    np.array([samples[kwargs[]] for kwargs in samples.keys()])
-    for i in samples[list(samples.keys())[0]]:
-        Y.append(f(samples[i]))
-        
-        
             
-            var['samples'] = var_samples
