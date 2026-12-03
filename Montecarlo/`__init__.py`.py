@@ -1,2 +1,0 @@
-
-from .propagation import sigma
