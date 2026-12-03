@@ -1,19 +1,15 @@
-from math import dist
-
+import sympy as sp
 import numpy as np
-def sigma(dist, N, formula(**kwargs), **kwargs):
+
+def sigma(dist, N, expression, **kwargs):
     rng = np.random.default_rng(42)
-    f(kwargs) = formula(kwargs)
+    f = sp.lambdify(list(expression.free_symbols), expression, 'numpy')
     if dist == 'poisson':
         lams = np.asarray(kwargs['lam'])
-        samples = rng.poisson(lam=lams[:, None], size=(N, len(lams)))#most effective i think?
-        for lam in kwargs['lam']:
-            samples[lam] = rng.poisson(lam=lam, size=N)
-        samples = np.array([samples[kwargs[]] for kwargs in samples.keys()])
-        sample = np.array([rng.poisson(lam=lam, size=N) for lam in kwargs['lam']])#possibly more efficient way
+        samples = rng.poisson(lam=lams, size=(N, len(lams)))#most effective i think?
         Y=[]
-        for i in samples[list(samples.keys())[0]]:
-            Y.append(f(samples[i]))
+        for row in samples:
+            Y.append(f(*samples[row]))
     elif dist == 'normal':
         for loc, scale in zip(kwargs['loc'], kwargs['scale']):
             samples[(loc, scale)] = rng.normal(loc=loc, scale=scale, size=N)
