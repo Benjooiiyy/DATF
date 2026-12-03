@@ -1,13 +1,12 @@
-import sympy as sp
 import numpy as np
-
+import sympy as sp
 def sigma(dist, N, expression, rng_seed=None, **kwargs):
     if rng_seed is not None:
         rng = np.random.default_rng(rng_seed)
     else:
         rng = np.random.default_rng(42)  # default seed for reproducibility
-
-    f = sp.lambdify(list(expression.free_symbols), expression, 'numpy')#converts sympy expression to a fucntion like the usual numpy function such that we can input arrays, but now also needs specifically differiated arguments
+    symbols = sorted(expression.free_symbols, key=lambda s: s.name)  # sort symbols by name for consistent ordering
+    f = sp.lambdify(symbols, expression, 'numpy')#converts sympy expression to a fucntion like the usual numpy function such that we can input arrays, but now also needs specifically differiated arguments
     if dist == 'poisson':
         lams = np.asarray(kwargs['lam'])# array of lam values
         samples = rng.poisson(lam=lams, size=(N, len(lams)))#most effective i think, creating one big array of N rows and len(lam) columns
