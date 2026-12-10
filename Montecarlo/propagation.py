@@ -11,7 +11,7 @@ def propagate(size, expression = "", rng_seed=None, **kwargs):
     Y = f(*samples)  # use the function on the generated samples
     Y_mean = np.mean(Y)
     Y_std = np.std(Y)
-    print(f"Mean of Y: {Y_mean}, Standard Deviation of Y: {Y_std}")#defininging the mean and std, and printing.
+    
     #lastly i think it should return the mean and std, and Y array, samples array, so that we can use all of em if needed in other functions
     samples_dict = {s.name: sample for s, sample in zip(symbols, samples)}  # create a dictionary of samples
     return Y_mean, Y_std, Y, samples_dict
