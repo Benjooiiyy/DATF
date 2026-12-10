@@ -1,6 +1,6 @@
 import numpy as np
 import sympy as sp
-def sigma(dist, N, expression, rng_seed=None, **kwargs):
+def propagate(dist, N, expression = "", rng_seed=None, **kwargs):
     if rng_seed is not None:
         rng = np.random.default_rng(rng_seed)
     else:

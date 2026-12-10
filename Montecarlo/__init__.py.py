@@ -1,2 +1,2 @@
-
-from .propagation import sigma
+from Montecarlo.propagation import propagate
+__all__ = ["propagate"]
