@@ -8,9 +8,10 @@ def propagate(dist, N, expression = "", rng_seed=None, **kwargs):
     symbols = sorted(expression.free_symbols, key=lambda s: s.name)  # sort symbols by name for consistent ordering
     f = sp.lambdify(symbols, expression, 'numpy')#converts sympy expression to a fucntion like the usual numpy function such that we can input arrays, but now also needs specifically differiated arguments
     if dist == 'poisson':
-        lams = np.asarray(kwargs['lam'])# array of lam values
-        samples = rng.poisson(lam=lams, size=(N, len(lams)))#most effective i think, creating one big array of N rows and len(lam) columns
-        Y = f(*samples.T)#no loop needed, since .T splits the array into len(lams) arrays of N length, as 
+        sample_rng = getattr(rng , 'poisson')#gets the poisson function from the rng object, so that we can use it to generate samples
+        samples = [sample_rng(size = N, **kwargs[s.name]) for s in symbols]# array of lam values
+        #samples = np.asarray(rng.poisson(lam=lams, size=N)#most effective i think, creating one big array of N rows and len(lam) columns
+        Y = f(*samples)#no loop needed, since .T splits the array into len(lams) arrays of N length, as 
 
     elif dist == 'normal':
         locs = np.asarray(kwargs['loc'])
