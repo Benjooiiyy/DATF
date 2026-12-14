@@ -25,7 +25,7 @@ def get_score_from_submission_type(submission_type):
         return 0.0
 
 
-def check_if_name_is_valid(name):
+def check_if_name_is_valid(submission_type: int) -> float:
     """Check if the student's name is valid (non-empty and contains only letters)"""
     return len(name) > 0 and name.isalpha()
 
