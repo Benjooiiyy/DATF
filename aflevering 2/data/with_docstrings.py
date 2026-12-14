@@ -18,6 +18,16 @@ def summarize_measurements(
 
     Returns:
         A tuple containing the mean, standard deviation, and count of valid measurements.
+
+     Example:
+        >>> mean, std, n = summarize_measurements(
+        ...     [10.0, 12.0, 14.0, float("nan"), 100.0],
+        ...     background=2.0,
+        ...     scale=0.5,
+        ...     max_abs_value=10.0,
+        ... )
+        >>> print(mean, round(std, 3), n)
+        5.0 0.816 3
     """
     if not readings:
         raise ValueError("No measurements provided")
@@ -60,7 +70,26 @@ def detect_signal_events(
     min_hits: int = 2,
     max_gap: int = 0,
 ) -> list[tuple[int, int, float]]:
+"""Find events in a signal where it rises above a threshold.
 
+    An event is a stretch of the signal in which samples are strictly above
+    ``threshold``. Short dips below the threshold of up to ``max_gap`` samples
+    do not end an event, so one noisy pulse is not split into several.
+    
+    Args:
+        signal: Signal values sampled at equally spaced points, in any unit.
+            The index of a value is its sample number (time step).
+        threshold: Level a sample must strictly exceed to count as a hit, in
+            the same units as ``signal``. A sample equal to the threshold is
+            not a hit, and NaN values are never hits.
+        min_hits: Minimum number of samples above ``threshold`` that an event
+            must contain to be kept. Samples inside gaps are not counted. Must
+            be at least 1. Defaults to 2.
+        max_gap: Maximum number of consecutive samples at or below
+            ``threshold`` allowed inside a single event. Must not be negative.
+            Defaults to 0, meaning any dip ends the event.
+            
+            """
     if min_hits < 1:
         raise ValueError("min_hits must be positive")
 
