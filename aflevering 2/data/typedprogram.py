@@ -44,8 +44,12 @@ def process_student(
 
 
 def is_top_student(
-    average_score, grade_class, submission_score, name_valid, student_name
-):
+    average_score: float,
+    grade_class: int,
+    submission_score: float,
+    name_valid: bool,
+    student_name: str,
+) -> bool:
     """Determine and return the top student based on criteria."""
     if name_valid and grade_class >= 8 and average_score * submission_score >= 70:
         return True
