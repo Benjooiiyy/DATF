@@ -7,7 +7,18 @@ def summarize_measurements(
     scale: float = 1.0,
     max_abs_value: float | None = None,
 ) -> tuple[float, float, int]:
+    """
+    Summarize a list of measurements. by calculating the mean, standard deviation, after correcting for bacckground and scaling, will also remove any infinte values or empty values and the removed values from the corrctions
 
+    Args:
+        readings: A list of measurement values.
+        background: The background level to subtract from each reading.
+        scale: The scale factor to apply to each reading.
+        max_abs_value: The maximum absolute value allowed for each reading.
+
+    Returns:
+        A tuple containing the mean, standard deviation, and count of valid measurements.
+    """
     if not readings:
         raise ValueError("No measurements provided")
 
