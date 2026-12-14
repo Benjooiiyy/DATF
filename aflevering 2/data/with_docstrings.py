@@ -70,7 +70,7 @@ def detect_signal_events(
     min_hits: int = 2,
     max_gap: int = 0,
 ) -> list[tuple[int, int, float]]:
-"""Find events in a signal where it rises above a threshold.
+    """Find events in a signal where it rises above a threshold.
 
     An event is a stretch of the signal in which samples are strictly above
     ``threshold``. Short dips below the threshold of up to ``max_gap`` samples
@@ -89,7 +89,25 @@ def detect_signal_events(
             ``threshold`` allowed inside a single event. Must not be negative.
             Defaults to 0, meaning any dip ends the event.
             
-            """
+    Returns:
+        A list of events in the order they occur, each given as a tuple
+        ``(start, stop, peak)``. ``start`` is the index of the first sample
+        above the threshold, ``stop`` is the index just after the last sample
+        above the threshold (so ``signal[start:stop]`` is the event, as with
+        Python slices), and ``peak`` is the largest value in the event. The
+        list is empty if no events are found, including for an empty signal.
+    Raises:
+        ValueError: If ``min_hits`` is less than 1 or ``max_gap`` is negative.
+
+    Example:
+        >>> signal = [0.1, 0.2, 3.0, 5.0, 0.3, 4.0, 0.2, 0.1, 6.0, 0.0]
+        >>> detect_signal_events(signal, threshold=1.0)
+        [(2, 4, 5.0)]
+        >>> detect_signal_events(signal, threshold=1.0, max_gap=1)
+        [(2, 6, 5.0)]
+        >>> detect_signal_events(signal, threshold=1.0, min_hits=1)
+        [(2, 4, 5.0), (5, 6, 4.0), (8, 9, 6.0)]
+        """
     if min_hits < 1:
         raise ValueError("min_hits must be positive")
 
