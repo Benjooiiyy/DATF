@@ -12,7 +12,8 @@ def calculate_average_grade(grades: list[float]) -> float:
     return sum(grades) / len(grades)
 
 
-def get_score_from_submission_type(submission_type):
+def get_score_from_submission_type(submission_type: int) -> float:
+    """Return a score multiplier based on the submission type."""
     if submission_type == 1:
         return 1.0
     elif submission_type == 2:
@@ -25,12 +26,14 @@ def get_score_from_submission_type(submission_type):
         return 0.0
 
 
-def check_if_name_is_valid(submission_type: int) -> float:
+def check_if_name_is_valid(name: str) -> bool:
     """Check if the student's name is valid (non-empty and contains only letters)"""
     return len(name) > 0 and name.isalpha()
 
 
-def process_student(student_name, grades, submission_type):
+def process_student(
+    student_name: str, grades: list[float], submission_type: int
+) -> tuple[float, int, float, bool, str]:
     """Process a student's submission to calculate score, class, and description."""
     average_score = calculate_average_grade(grades)
     submission_score = get_score_from_submission_type(submission_type)
