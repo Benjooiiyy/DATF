@@ -5,7 +5,7 @@
 # EARLY = 4
 
 
-def calculate_average_grade(grades):
+def calculate_average_grade(grades: list[float]) -> float:
     """Calculate the average grade from a list of student grades."""
     if not grades:
         return 0.0
