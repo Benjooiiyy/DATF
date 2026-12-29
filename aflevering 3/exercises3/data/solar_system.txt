@@ -1,0 +1,9 @@
+Planet, x(AU), vy(AU/yr), mass(Solar mass), fact
+Mercury, 0.387, 10.10, 1.660e-7, Close to the sun
+Venus, 0.723, 7.38, 2.448e-6, The goddess of love
+Earth, 1.000, 6.28, 3.003e-6, Has sunrise in the morning
+Mars, 1.524, 5.08, 3.227e-7, Might have life on it
+Jupiter, 5.203, 2.75, 9.546e-4, Looks good in the month of June
+Saturn, 9.537, 2.04, 2.858e-6, Has rings all around it
+Uranus, 19.191, 1.43, 4.366e-5, ...
+Neptune, 30.070, 1.14, 5.150e-5, Is god of the sea
