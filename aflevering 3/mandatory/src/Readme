@@ -23,3 +23,15 @@ It returns (mean, std, Y, samples):
 mean, std: the mean and standard deviation of the expression's output.
 Y: the array of evaluated outputs, one per sample.
 samples: a dictionary mapping each symbol's name to its array of drawn values.
+
+Usage example:
+import sympy as sp
+from Montecarlo import propagate
+
+m, g = sp.symbols("m g")
+mean, std, Y, samples = propagate(
+    10_000, m * g, rng_seed=1,
+    m=("normal", {"loc": 2.0, "scale": 0.1}),
+    g=("normal", {"loc": 9.82, "scale": 0.01}),
+)
+print(mean, std)
