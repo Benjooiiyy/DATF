@@ -1,0 +1,25 @@
+Montecarlo
+Why this exists
+
+Propagating uncertainty by hand means re-deriving a new formula for every expression. This package instead estimates the uncertainty of any formula by Monte Carlo sampling: it draws random values for each input according to its distribution, evaluates the expression many times, and reports the resulting mean and spread.
+
+Installation
+Clone this repository.
+Activate your conda environment.
+From the folder containing pyproject.toml, run:
+bash
+pip install -e .
+Main API
+
+propagate(size, expression, rng_seed=None, **inputs) is the one function you need.
+
+size: how many random samples to draw.
+expression: a SymPy expression built from symbols, e.g. m * g.
+rng_seed: optional seed, for reproducible results.
+**inputs: one keyword per symbol name, each a (distribution, kwargs) pair, e.g. m=("normal", {"loc": 2.0, "scale": 0.1}). The distribution name must match a method on numpy.random.Generator ("normal", "uniform", "poisson", "exponential", ...), and kwargs are its arguments.
+
+It returns (mean, std, Y, samples):
+
+mean, std: the mean and standard deviation of the expression's output.
+Y: the array of evaluated outputs, one per sample.
+samples: a dictionary mapping each symbol's name to its array of drawn values.
