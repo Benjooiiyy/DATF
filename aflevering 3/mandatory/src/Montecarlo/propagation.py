@@ -1,6 +1,8 @@
 import numpy as np
 import sympy as sp
-def propagate(size, expression = "", rng_seed=None, **kwargs):
+from typing import Any 
+def propagate(size: int, expression: sp.Expr, rng_seed: int | None = None, **kwargs: tuple[str, dict[str, Any]]) -> tuple[float, float, np.ndarray, dict[str, np.ndarray]]:
+    
     if rng_seed is not None:
         rng = np.random.default_rng(rng_seed)
     else:
